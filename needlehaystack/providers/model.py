@@ -14,3 +14,9 @@ class ModelProvider(ABC):
 
     @abstractmethod
     def decode_tokens(self, tokens: list[int], context_length: Optional[int] = None) -> str: ...
+    
+    @abstractmethod
+    def generate_prompt(self, context: str, question: str) -> str: ...
+
+    @abstractmethod
+    async def evaluate_model(self, prompt: str) -> str: ...

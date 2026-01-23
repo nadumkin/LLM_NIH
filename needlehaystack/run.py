@@ -6,7 +6,7 @@ from jsonargparse import CLI
 
 from . import LLMNeedleHaystackTester, LLMMultiNeedleHaystackTester
 from .evaluators import Evaluator, LangSmithEvaluator, OpenAIEvaluator, QwenEvaluator
-from .providers import Anthropic, ModelProvider, OpenAI, Cohere, RWKVX
+from .providers import Anthropic, ModelProvider, OpenAI, Cohere, RWKVX, LM2, StreamingLM2
 
 load_dotenv()
 
@@ -67,6 +67,10 @@ def get_model_to_test(args: CommandArgs) -> ModelProvider:
             return Cohere(model_name=args.model_name)
         case "rwkvx":
             return RWKVX(model_name=args.model_name, model_path=f"models\{args.model_name}.pth")
+        case "lm2":
+            return LM2(model_name=args.model_name, model_path=f"models\{args.model_name}.pth")
+        case "lm2_streaming":
+            return StreamingLM2(model_name=args.model_name, model_path=f"models\{args.model_name}.pth")
         case _:
             raise ValueError(f"Invalid provider: {args.provider}")
 
